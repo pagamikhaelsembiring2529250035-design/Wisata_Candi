@@ -238,106 +238,109 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Stack(
-        children: [
-          Container(
-            height: 200,
-            width: double.infinity,
-            color: Colors.deepPurple,
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Column(
-              children: [
-                Align(
-                  alignment: Alignment.topCenter,
-                  child: Padding(
-                    padding: const EdgeInsets.only(top: 200 - 50),
-                    child: Stack(
-                      alignment: Alignment.bottomRight,
-                      children: [
-                        Container(
-                          decoration: BoxDecoration(
-                            border: Border.all(
-                              color: Colors.deepPurple,
-                              width: 2,
+      body: SingleChildScrollView(
+        scrollDirection: Axis.vertical,
+        child: Stack(
+          children: [
+            Container(
+              height: 200,
+              width: double.infinity,
+              color: Colors.deepPurple,
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Column(
+                children: [
+                  Align(
+                    alignment: Alignment.topCenter,
+                    child: Padding(
+                      padding: const EdgeInsets.only(top: 200 - 50),
+                      child: Stack(
+                        alignment: Alignment.bottomRight,
+                        children: [
+                          Container(
+                            decoration: BoxDecoration(
+                              border: Border.all(
+                                color: Colors.deepPurple,
+                                width: 2,
+                              ),
+                              shape: BoxShape.circle,
                             ),
-                            shape: BoxShape.circle,
-                          ),
-                          child: CircleAvatar(
-                            radius: 50,
-                            backgroundImage:
-                                (isSignedIn &&
-                                    _imageFile.isNotEmpty &&
-                                    File(_imageFile).existsSync())
-                                ? FileImage(File(_imageFile)) as ImageProvider
-                                : const AssetImage(
-                                    'images/placeholder_image.png',
-                                  ),
-                          ),
-                        ),
-                        if (isSignedIn)
-                          IconButton(
-                            onPressed: _showPicker,
-                            icon: Icon(
-                              Icons.camera_alt,
-                              color: Colors.deepPurple[50],
+                            child: CircleAvatar(
+                              radius: 50,
+                              backgroundImage:
+                                  (isSignedIn &&
+                                      _imageFile.isNotEmpty &&
+                                      File(_imageFile).existsSync())
+                                  ? FileImage(File(_imageFile)) as ImageProvider
+                                  : const AssetImage(
+                                      'images/placeholder_image.png',
+                                    ),
                             ),
                           ),
-                      ],
+                          if (isSignedIn)
+                            IconButton(
+                              onPressed: _showPicker,
+                              icon: Icon(
+                                Icons.camera_alt,
+                                color: Colors.deepPurple[50],
+                              ),
+                            ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(height: 20),
-                Divider(color: Colors.deepPurple[100]),
-                const SizedBox(height: 4),
-                ProfileInfoItem(
-                  icon: Icons.lock,
-                  label: 'Pengguna',
-                  value: userName,
-                  iconColor: Colors.amber,
-                ),
-                const SizedBox(height: 4),
-                Divider(color: Colors.deepPurple[100]),
-                const SizedBox(height: 4),
-                Material(
-                  color: Colors.transparent,
-                  child: ProfileInfoItem(
-                    icon: Icons.person,
-                    label: 'Nama',
-                    value: fullName,
-                    showEditIcon: isSignedIn,
-                    onEditPressed: editFullName,
-                    iconColor: Colors.blue,
+                  const SizedBox(height: 20),
+                  Divider(color: Colors.deepPurple[100]),
+                  const SizedBox(height: 4),
+                  ProfileInfoItem(
+                    icon: Icons.lock,
+                    label: 'Pengguna',
+                    value: userName,
+                    iconColor: Colors.amber,
                   ),
-                ),
-                const SizedBox(height: 4),
-                Divider(color: Colors.deepPurple[100]),
-                const SizedBox(height: 4),
-                ProfileInfoItem(
-                  icon: Icons.favorite,
-                  label: 'Favorit',
-                  value: isSignedIn && favoriteCandiCount > 0
-                      ? favoriteCandiCount.toString()
-                      : '',
-                  iconColor: Colors.red,
-                ),
-                const SizedBox(height: 4),
-                Divider(color: Colors.deepPurple[100]),
-                const SizedBox(height: 20),
-                isSignedIn
-                    ? TextButton(
-                        onPressed: signOut,
-                        child: const Text('Sign Out'),
-                      )
-                    : TextButton(
-                        onPressed: signIn,
-                        child: const Text('Sign In'),
-                      ),
-              ],
+                  const SizedBox(height: 4),
+                  Divider(color: Colors.deepPurple[100]),
+                  const SizedBox(height: 4),
+                  Material(
+                    color: Colors.transparent,
+                    child: ProfileInfoItem(
+                      icon: Icons.person,
+                      label: 'Nama',
+                      value: fullName,
+                      showEditIcon: isSignedIn,
+                      onEditPressed: editFullName,
+                      iconColor: Colors.blue,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Divider(color: Colors.deepPurple[100]),
+                  const SizedBox(height: 4),
+                  ProfileInfoItem(
+                    icon: Icons.favorite,
+                    label: 'Favorit',
+                    value: isSignedIn && favoriteCandiCount > 0
+                        ? favoriteCandiCount.toString()
+                        : '',
+                    iconColor: Colors.red,
+                  ),
+                  const SizedBox(height: 4),
+                  Divider(color: Colors.deepPurple[100]),
+                  const SizedBox(height: 20),
+                  isSignedIn
+                      ? TextButton(
+                          onPressed: signOut,
+                          child: const Text('Sign Out'),
+                        )
+                      : TextButton(
+                          onPressed: signIn,
+                          child: const Text('Sign In'),
+                        ),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

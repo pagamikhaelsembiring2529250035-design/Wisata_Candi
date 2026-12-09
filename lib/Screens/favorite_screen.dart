@@ -114,41 +114,44 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
                   clipBehavior: Clip.antiAlias,
                   child: InkWell(
                     onTap: () => openDetail(candi),
-                    child: Row(
-                      children: [
-                        // SESUAIKAN: candi.imageAsset = field gambar di modelmu
-                        Image.asset(
-                          candi.imageAsset,
-                          width: 100,
-                          height: 100,
-                          fit: BoxFit.cover,
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                candi.name,
-                                style: const TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              const SizedBox(height: 4),
-                              // SESUAIKAN: candi.location
-                              Text(
-                                candi.location,
-                                style: const TextStyle(color: Colors.grey),
-                              ),
-                            ],
+                    child: Hero(
+                      tag: candi.imageAsset,
+                      child: Row(
+                        children: [
+                          // SESUAIKAN: candi.imageAsset = field gambar di modelmu
+                          Image.asset(
+                            candi.imageAsset,
+                            width: 100,
+                            height: 100,
+                            fit: BoxFit.cover,
                           ),
-                        ),
-                        IconButton(
-                          onPressed: () => removeFavorite(candi),
-                          icon: const Icon(Icons.favorite, color: Colors.red),
-                        ),
-                      ],
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  candi.name,
+                                  style: const TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                const SizedBox(height: 4),
+                                // SESUAIKAN: candi.location
+                                Text(
+                                  candi.location,
+                                  style: const TextStyle(color: Colors.grey),
+                                ),
+                              ],
+                            ),
+                          ),
+                          IconButton(
+                            onPressed: () => removeFavorite(candi),
+                            icon: const Icon(Icons.favorite, color: Colors.red),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 );

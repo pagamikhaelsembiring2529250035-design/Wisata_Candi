@@ -84,7 +84,7 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Favorit'),
+        title: const Text('Favorit',style: TextStyle(color: Colors.white),),
         backgroundColor: Colors.deepPurple,
         foregroundColor: Colors.white,
       ),

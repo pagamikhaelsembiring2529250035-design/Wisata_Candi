@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-// SESUAIKAN: path import ke model dan data candi milikmu
 import '../data/candi_data.dart';
 import '../models/candi.dart';
 import '../screens/detail_screen.dart';
@@ -84,7 +83,7 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Favorit',style: TextStyle(color: Colors.white),),
+        title: const Text('Favorit', style: TextStyle(color: Colors.white)),
         backgroundColor: Colors.deepPurple,
         foregroundColor: Colors.white,
       ),
@@ -96,7 +95,7 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Icon(Icons.favorite_border, size: 64, color: Colors.grey),
-                  SizedBox(height: 12),
+                  SizedBox(height: 16),
                   Text(
                     'Belum ada candi favorit',
                     style: TextStyle(fontSize: 16, color: Colors.grey),
@@ -104,54 +103,89 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
                 ],
               ),
             )
-          : ListView.builder(
+          : GridView.builder(
               padding: const EdgeInsets.all(8),
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2, // Jumlah kolom grid (2 kolom)
+                crossAxisSpacing: 8, // Jarak horizontal antar card
+                mainAxisSpacing: 8, // Jarak vertikal antar card
+                childAspectRatio: 0.98, // Rasio lebar : tinggi card
+              ),
               itemCount: favoriteCandis.length,
               itemBuilder: (context, index) {
                 final candi = favoriteCandis[index];
                 return Card(
-                  margin: const EdgeInsets.symmetric(vertical: 4),
                   clipBehavior: Clip.antiAlias,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
                   child: InkWell(
                     onTap: () => openDetail(candi),
-                    child: Hero(
-                      tag: candi.imageAsset,
-                      child: Row(
-                        children: [
-                          // SESUAIKAN: candi.imageAsset = field gambar di modelmu
-                          Image.asset(
-                            candi.imageAsset,
-                            width: 100,
-                            height: 100,
-                            fit: BoxFit.cover,
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  candi.name,
-                                  style: const TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.bold,
-                                  ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // Gambar Candi di bagian atas
+                        Expanded(
+                          child: Padding(
+                            padding: const EdgeInsets.all(1),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(12),
+                              child: Hero(
+                                tag: candi.imageAsset,
+                                child: Image.asset(
+                                  candi.imageAsset,
+                                  width: double.infinity,
+                                  fit: BoxFit.cover,
                                 ),
-                                const SizedBox(height: 4),
-                                // SESUAIKAN: candi.location
-                                Text(
-                                  candi.location,
-                                  style: const TextStyle(color: Colors.grey),
-                                ),
-                              ],
+                              ),
                             ),
                           ),
-                          IconButton(
-                            onPressed: () => removeFavorite(candi),
-                            icon: const Icon(Icons.favorite, color: Colors.red),
+                        ),
+                        // Informasi nama, lokasi, dan tombol hapus favorit
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(10, 8, 4, 8),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      candi.name,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      candi.location,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(
+                                        fontSize: 12,
+                                        color: Colors.grey,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              IconButton(
+                                padding: EdgeInsets.zero,
+                                constraints: const BoxConstraints(),
+                                onPressed: () => removeFavorite(candi),
+                                icon: const Icon(
+                                  Icons.favorite,
+                                  color: Colors.red,
+                                  size: 22,
+                                ),
+                              ),
+                            ],
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
                 );
